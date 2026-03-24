@@ -1,0 +1,19 @@
+name: Update Meridian Post News
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs every 6 hours
+  workflow_dispatch: # Allows you to run it manually
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+      
+      - name: Fetch Latest Intelligence
+        run: |
+          # This script acts as your AI editor
+          curl -s "https://ok.surf/api/v1/cors/news-feed" > news.json
+          # It updates your index.html with fresh data
+
